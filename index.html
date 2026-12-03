@@ -1,13 +1,117 @@
 <!doctype html>
 <html lang="es-MX">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a43">
-<meta name="description" content="BRIMA HC HOME: demostración interactiva de un sistema de gestión clínica.">
-<link rel="icon" href="./favicon.ico"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./css/styles.css">
-<title>BRIMA HC HOME | Demo interactiva</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10253f">
+  <meta name="application-name" content="BRIMA HC HOME DEMO">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BRIMA HC HOME DEMO">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="./favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="./icons/brima-192.png">
+  <link rel="apple-touch-icon" href="./icons/brima-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="description" content="BRIMA HC HOME DEMO: demostración interactiva del sistema de gestión clínica.">
+  <title>BRIMA HC HOME · Demo interactiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
 </head>
 <body>
-<div id="app"></div>
-<noscript>BRIMA HC HOME necesita JavaScript activado para mostrar la demostración.</noscript>
-<script src="./js/app.js" defer></script>
-</body></html>
+  <div id="loading-screen" class="loading-screen"><div class="brand-mark large">B</div><p>Preparando BRIMA HC HOME…</p><span class="spinner"></span></div>
+
+  <main id="auth-screen" class="auth-shell hidden">
+    <section class="auth-brand-panel">
+      <div class="brand-lockup"><div class="brand-mark">B</div><div><strong>BRIMA HC HOME</strong><span>DEMO INTERACTIVA</span></div></div>
+      <div class="auth-message">
+        <div class="eyebrow">DEMOSTRACIÓN INTERACTIVA</div>
+        <h1>Explora BRIMA HC HOME.<br><span>Con perfiles de demostración.</span></h1>
+        <p>Explora los módulos de recepción, enfermería, consulta clínica, expedientes, formatos e interconsultas. Todos los registros incluidos son ficticios y se guardan en este navegador.</p>
+        <div class="auth-features"><span><b>✓</b> Acceso por rol</span><span><b>✓</b> Datos ficticios locales</span><span><b>✓</b> Perfiles simulados</span></div>
+      </div>
+      <div class="auth-bottom"><span class="security-dot"></span> Acceso demo · Sin conexión con servicios externos</div>
+    </section>
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div class="mobile-brand brand-lockup"><div class="brand-mark">B</div><div><strong>BRIMA HC HOME</strong><span>DEMO INTERACTIVA</span></div></div>
+        <div class="auth-emblem" aria-hidden="true"><span>+</span></div>
+        <div class="eyebrow">ACCESO A LA DEMO</div>
+        <h2>Bienvenido a BRIMA</h2>
+        <p class="muted">Selecciona un perfil o escribe sus credenciales de demostración.</p>
+        <form id="login-form" class="form-stack">
+          <label>Correo electrónico<input type="email" id="login-email" name="email" autocomplete="username" autocapitalize="off" spellcheck="false" required placeholder="profesional@consultorio.com"></label>
+          <label>Contraseña<div class="auth-password-box"><input type="password" id="login-password" name="password" autocomplete="current-password" required placeholder="Escribe tu contraseña"><button type="button" id="toggle-password" class="auth-eye" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></button></div></label>
+          <div class="form-row between auth-options"><span class="auth-account-note">Perfiles ficticios de demostración</span><button type="button" class="link-button" id="forgot-password">¿Olvidaste tu contraseña?</button></div>
+          <button type="submit" class="btn primary full auth-submit" id="login-submit">Iniciar sesión <span aria-hidden="true">→</span></button>
+          <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+        <section class="demo-access-panel" aria-label="Accesos rápidos de demostración">
+          <div class="demo-access-heading"><strong>Entrar rápidamente a la demo</strong><span>Elige qué perfil deseas explorar.</span></div>
+          <div class="demo-login-grid">
+            <button type="button" data-demo-login="admin">Administración</button>
+            <button type="button" data-demo-login="reception">Recepción</button>
+            <button type="button" data-demo-login="nursing">Enfermería</button>
+            <button type="button" data-demo-login="medicine">Medicina</button>
+            <button type="button" data-demo-login="physio">Fisioterapia</button>
+            <button type="button" data-demo-login="nutrition">Nutrición</button>
+            <button type="button" data-demo-login="psychology">Psicología</button>
+          </div>
+          <p>Contraseña de todos los perfiles: <strong>brima-demo</strong>. Puedes editar los registros y reiniciar la demostración.</p>
+        </section>
+        <div class="auth-note"><span class="icon-shield">✓</span><span>Esta versión no se conecta a Firebase. Los perfiles y los datos son ficticios y se almacenan localmente en este navegador.</span></div>
+        <button type="button" id="install-app-login" class="btn ghost full install-app-btn"><span aria-hidden="true">⇩</span> Instalar BRIMA en este equipo</button>
+        <p class="install-caption">Disponible como aplicación instalable en Chrome o Edge. La demostración puede utilizarse sin conexión después de cargarla una vez.</p>
+      </div>
+      <div class="auth-foot muted"><span>◈</span> BRIMA HC HOME · DEMOSTRACIÓN INTERACTIVA</div>
+    </section>
+  </main>
+
+  <main id="bootstrap-screen" class="auth-shell hidden">
+    <section class="auth-brand-panel">
+      <div class="brand-lockup"><div class="brand-mark">B</div><div><strong>BRIMA HC HOME</strong><span>CONFIGURACIÓN DEMO</span></div></div>
+      <div class="auth-message"><div class="eyebrow">PRIMER USO</div><h1>Registra al administrador principal.</h1><p>Esta pantalla no se utiliza en la demo pública, que ya incluye perfiles de prueba precargados.</p></div>
+      <div class="auth-bottom"><span class="security-dot"></span> Configuración de ejemplo · No se utiliza en la demo precargada</div>
+    </section>
+    <section class="auth-form-panel"><div class="auth-card">
+      <div class="eyebrow">CONFIGURACIÓN INICIAL</div><h2>Crear administrador</h2>
+      <p class="muted" id="bootstrap-account-hint">La demostración ya incluye perfiles iniciales.</p>
+      <form id="bootstrap-form" class="form-stack">
+        <label>Nombre completo<input name="full_name" required maxlength="140" placeholder="Nombre del administrador" autocomplete="name"></label>
+        <label>Correo electrónico<input name="email" id="bootstrap-email-input" type="email" required autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="admin@clinica.com"></label>
+        <div id="bootstrap-password-fields" class="form-stack">
+          <label>Crear contraseña<div class="auth-password-box"><input name="password" id="bootstrap-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Mínimo 6 caracteres"></div></label>
+          <label>Confirmar contraseña<input name="password_confirm" id="bootstrap-password-confirm" type="password" autocomplete="new-password" minlength="6" required placeholder="Repite la contraseña"></label>
+        </div>
+        <button type="submit" id="bootstrap-submit" class="btn primary full">Crear administrador y entrar</button>
+        <p id="bootstrap-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+      <button id="bootstrap-existing-account" type="button" class="link-button">Volver al acceso de la demo</button>
+      <button id="bootstrap-cancel" type="button" class="btn ghost full hidden">Cerrar sesión</button>
+      <p class="install-caption">Pantalla de configuración no utilizada en esta demostración.</p>
+    </div></section>
+  </main>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup sidebar-brand"><div class="brand-mark">B</div><div><strong>BRIMA HC HOME</strong><span>DEMO INTERACTIVA</span></div></div>
+      <div class="user-card"><div class="avatar" id="user-avatar">BR</div><div class="user-card-text"><strong id="side-user-name">Usuario</strong><span id="side-user-role">Perfil</span></div><span class="online-indicator" title="Sesión autenticada"></span></div>
+      <div class="sidebar-label">ESPACIO DE TRABAJO</div>
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal"></nav>
+      <div class="sidebar-bottom"><div class="cloud-status"><span class="security-dot"></span><div><strong>Modo demostración</strong><small>Datos ficticios · Guardado local</small></div></div><button type="button" id="demo-reset-data" class="btn demo-reset-sidebar">↻ Reiniciar datos demo</button><button type="button" id="install-app-sidebar" class="btn install-app-btn sidebar-install"><span aria-hidden="true">⇩</span> Instalar BRIMA en este equipo</button><div class="session-actions"><button id="switch-session" class="btn switch-session-btn"><span>⇄</span> Cambiar de sesión</button><button id="sign-out" class="btn signout-btn"><span>↗</span> Cerrar sesión</button></div></div>
+    </aside>
+    <section class="workspace">
+      <header class="topbar">
+        <div class="topbar-title"><button id="mobile-menu" class="icon-button mobile-menu" aria-label="Abrir menú">☰</button><div><div class="eyebrow" id="top-eyebrow">BRIMA HC / CLÍNICA</div><h1 id="page-title">Sala de espera</h1></div></div>
+        <div class="topbar-actions"><span class="sync-pill"><span class="sync-dot"></span><span id="sync-label">Modo demo · Guardado local</span></span><button id="refresh-view" class="btn ghost small">↻ Actualizar</button><button id="header-avatar" class="avatar clickable" title="Abrir perfil">BR</button></div>
+      </header>
+      <div id="page-content" class="page-content" tabindex="-1"></div>
+      <footer class="workspace-footer"><span>BRIMA HC HOME · DEMO · Perfiles simulados y datos locales</span><span>Datos ficticios únicamente. No utilizar con pacientes ni información clínica real.</span></footer>
+    </section>
+  </div>
+
+  <div id="modal-host"></div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

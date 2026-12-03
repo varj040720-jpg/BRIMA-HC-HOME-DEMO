@@ -1,1 +1,48 @@
-{"id":"./","name":"BRIMA HC HOME · Demo interactiva","short_name":"BRIMA Demo","description":"Demostración interactiva de gestión clínica con datos ficticios y almacenamiento local.","lang":"es-MX","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#f4f7fa","theme_color":"#102a43","categories":["productivity"],"icons":[{"src":"./icons/brima-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"./icons/brima-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
+{
+  "id": "./",
+  "name": "BRIMA HC HOME · Demo interactiva",
+  "short_name": "BRIMA Demo",
+  "description": "Demostración interactiva de BRIMA HC HOME con perfiles y datos ficticios guardados localmente.",
+  "lang": "es-MX",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#f4f7fa",
+  "theme_color": "#10253f",
+  "categories": [
+    "medical",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icons/brima-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/brima-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/brima-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Abrir BRIMA Demo",
+      "short_name": "BRIMA Demo",
+      "url": "./"
+    }
+  ]
+}

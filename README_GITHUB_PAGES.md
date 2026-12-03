@@ -1,44 +1,40 @@
-# BRIMA HC HOME · Demo interactiva para GitHub Pages
+# BRIMA HC HOME · Demo interactiva 0.3.17
 
-BRIMA HC HOME es una demostración web pública de una propuesta de gestión clínica. Esta edición está preparada para publicarse como sitio estático en GitHub Pages: no requiere Python, SQLite, Firebase, servidor, compilación ni instalación.
+Esta carpeta conserva la aplicación web completa de BRIMA HC HOME 0.3.17 y sustituye el backend de Firebase por un adaptador de demostración que trabaja únicamente en el almacenamiento local del navegador.
 
-## Probar en línea
-1. Crea un repositorio en GitHub.
-2. Sube **todo el contenido de esta carpeta** a la raíz del repositorio (incluidos `index.html`, `css/`, `js/`, `icons/`, `manifest.webmanifest` y `.nojekyll`).
+## Publicar en GitHub Pages
+
+1. Crea un repositorio independiente para la demo.
+2. Sube **todo el contenido de esta carpeta** a la raíz del repositorio (incluidos `index.html`, `css/`, `js/`, `icons/`, `manifest.webmanifest`, `sw.js` y `.nojekyll`).
 3. Abre **Settings → Pages**.
-4. En **Build and deployment**, selecciona **Deploy from a branch**.
-5. Elige la rama `main` y la carpeta `/(root)`. Guarda.
-6. Espera a que GitHub Pages publique el sitio y abre la URL que muestra esa sección.
+4. En **Build and deployment**, elige **Deploy from a branch**, selecciona `main` y `/(root)`, y guarda.
+5. Abre la URL que GitHub Pages muestre para ese repositorio.
 
-## Cómo funciona
-- La interfaz está construida con HTML, CSS y JavaScript.
-- Los datos de ejemplo se guardan en `localStorage` del navegador.
-- Cada visitante tiene su propio conjunto local de datos; no hay sincronización entre visitantes.
-- Los perfiles de administración, recepción, enfermería y profesional clínico son perfiles simulados para explorar la interfaz.
-- El botón **Reiniciar datos demo** restaura los registros de ejemplo.
+## Acceso de demostración
 
-## Funciones que puedes explorar
-- Resumen con indicadores y actividad reciente.
-- Registro, búsqueda, consulta y edición de pacientes ficticios.
-- Flujo de atención: recepción, habilitación de enfermería, consulta y cierre.
-- Solicitudes de interconsulta entre profesionales de demostración.
-- Navegación y acciones distintas según el perfil seleccionado.
-- Diseño adaptable a escritorio, tableta y móvil.
+Todos los perfiles utilizan la contraseña `brima-demo`. Puedes entrar con los accesos rápidos de la pantalla inicial o escribir una de estas cuentas:
 
-## Alcance y seguridad
-**Esta versión es un prototipo demostrativo, no un expediente clínico de producción.** No cuenta con autenticación real, base de datos compartida, cifrado clínico, controles de acceso de servidor ni cumplimiento normativo validado. Los perfiles son una simulación visual y no deben considerarse medidas de seguridad. No introduzcas nombres, teléfonos, diagnósticos ni ningún dato real o sensible. Los datos se almacenan únicamente en el navegador del visitante y pueden borrarse al limpiar los datos del sitio.
+| Perfil | Correo |
+|---|---|
+| Administración | `admin@demo.brima` |
+| Recepción | `recepcion@demo.brima` |
+| Enfermería | `enfermeria@demo.brima` |
+| Medicina | `medicina@demo.brima` |
+| Fisioterapia | `fisioterapia@demo.brima` |
+| Nutrición | `nutricion@demo.brima` |
+| Psicología | `psicologia@demo.brima` |
 
-## Estructura
-```text
-BRIMA-HC-HOME-DEMO/
-├── index.html
-├── css/styles.css
-├── js/app.js
-├── docs/DESCRIPCION_DEL_PROYECTO.md
-├── icons/
-├── favicon.ico
-├── manifest.webmanifest
-└── .nojekyll
-```
+## Qué incluye
 
-Consulta `docs/DESCRIPCION_DEL_PROYECTO.md` para una descripción formal que puedes presentar junto al repositorio.
+- La interfaz y los módulos de la aplicación original 0.3.17: sala de espera, recepción, directorio de pacientes, historia clínica, usuarios, formatos clínicos configurables, personalización, interconsultas, inventario, respaldos demo, auditoría, establecimiento, perfil y privacidad.
+- Pacientes, visitas, profesionales, notas y datos de inventario completamente ficticios.
+- Acciones distintas según el perfil: Administración, Recepción, Enfermería y profesionales clínicos.
+- Edición y guardado de cambios en el navegador mediante `localStorage`.
+- Exportación local de datos demo en JSON y restablecimiento de los registros iniciales.
+- PWA con caché del shell local; la demo y los datos ficticios continúan disponibles sin conexión después de cargarla una vez.
+
+## Importante sobre seguridad y alcance
+
+Esta versión **no importa ni utiliza la configuración de tu proyecto Firebase**. No realiza llamadas a Firebase Authentication, Firestore, Storage ni Realtime Database. Los perfiles simulan el inicio de sesión; no son autenticación de producción. Los datos permanecen en el navegador del visitante, no se sincronizan entre dispositivos y no están protegidos como una historia clínica real.
+
+**No introduzcas información real, personal o clínica de pacientes.** La demostración es solo para enseñar y probar la interfaz y los flujos de trabajo.
